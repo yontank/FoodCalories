@@ -19,7 +19,7 @@ services:
     environment:
       - DEBUG=false
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       - db
 
@@ -35,13 +35,11 @@ services:
       - "80:80"
       - "443:443"
     depends_on:
-      backend:
-        condition: service_started
-        # nginx caches the backend IP at startup, so restart it when backend is recreated
-        restart: true
+      - backend
     volumes:
-      # Add Nginx logs to follow later if anything interesting happens.
-      - ./logs/nginx:/var/log/nginx
+      # Keeps the HTTPS certificates between deploys
+      - caddy_data:/data
 
 volumes:
   postgres_data:
+  caddy_data:
