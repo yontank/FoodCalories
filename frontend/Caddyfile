@@ -1,0 +1,15 @@
+foodcal.yontank.com {
+	log
+
+	# API requests -> backend
+	handle /api/* {
+		reverse_proxy foodcalories_backend:8000
+	}
+
+	# SPA routing
+	handle {
+		root * /usr/share/caddy
+		try_files {path} /index.html
+		file_server
+	}
+}
