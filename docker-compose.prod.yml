@@ -39,6 +39,9 @@ services:
     volumes:
       # Keeps the HTTPS certificates between deploys
       - caddy_data:/data
+    # Sends access logs to the host journal, where fail2ban reads them
+    logging:
+      driver: journald
 
 volumes:
   postgres_data:
