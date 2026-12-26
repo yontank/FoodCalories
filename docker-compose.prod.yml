@@ -35,7 +35,10 @@ services:
       - "80:80"
       - "443:443"
     depends_on:
-      - backend
+      backend:
+        condition: service_started
+        # nginx caches the backend IP at startup, so restart it when backend is recreated
+        restart: true
     volumes:
       # Add Nginx logs to follow later if anything interesting happens.
       - ./logs/nginx:/var/log/nginx
